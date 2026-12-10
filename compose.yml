@@ -31,7 +31,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-salmankebab}
       DB_HOST: db
       DB_PORT: ${DB_PORT:-5432}
-      BACKEND_API_URL: http://host.docker.internal:8003
+      API_BASE_URL: ${API_BASE_URL:-http://arsip-digital-be:8003/api}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
@@ -39,7 +39,14 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - default
+      - arsip-net
     restart: unless-stopped
+
+networks:
+  arsip-net:
+    external: true
 
 volumes:
   db_arsip_fe_data:
